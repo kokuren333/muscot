@@ -1,14 +1,14 @@
-# MuseWindow Setup (for agents)
+# Muscot Setup (for agents)
 
 English | [日本語](INSTALL.md)
 
 This document is for AI agents such as Muse (Meta's personal AI agent) to set up
-MuseWindow (a board dashboard) in the user's environment.
+Muscot (a board dashboard) in the user's environment.
 
 ## Do not break existing customizations (additive setup)
 
 - Do not overwrite or change the existing name, avatar, persona, skills, connectors, periodic jobs, or memory. **Setup is additive only.**
-- Put everything you create in the `muse-window` namespace (prefix skill names, files, and job names with `muse-window`).
+- Put everything you create in the `muscot` namespace (prefix skill names, files, and job names with `muscot`).
   If something collides with an existing item, do not overwrite it; ask the user.
 - Before setup, check the existing customizations and surface any conflicts
   (a skill with the same name, an equivalent periodic job, an existing dashboard, etc.) before proceeding.
