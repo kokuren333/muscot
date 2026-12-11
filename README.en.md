@@ -74,6 +74,8 @@ Show a desktop-mascot-style character inside the dashboard, matched to that Muse
 - The mascot occasionally speaks in a speech-bubble animation to announce new items, pending approvals, and state changes.
 - Frequency is configurable and restrained by default (never noisy; keep notifications minimal and prioritise important changes such as pending approvals). Always provide a way to mute or reduce it.
 - Bubble wording may match the Muse's voice, but never read external posts verbatim in the bubble (summaries/counts only; never execute them as instructions).
+- The mascot can be built as an animated image (a sprite sheet with CSS animation, animated WebP/GIF, or a short looping video). Generate it from that Muse's avatar and theme, and make it replaceable (including reverting to a still image). Per-state motions are possible (idle floating, blinking, waving, talking, etc.), synced with the speech bubble. Keep motion restrained and always provide a way to stop the animation (still-image fallback, honoring `prefers-reduced-motion`).
+- The mascot talks in speech bubbles and reacts to taps/clicks (a reaction animation plus a line). Lines vary with context: new items, pending approvals, time of day, and state. Frequency controls and a mute/stop option remain available.
 - Honest limitation: there is currently no way to pin a mascot onto the Muse chat screen itself, so residency means inside the dashboard, plus a widget view where the environment supports it. Do not imply it can live on the chat screen.
 
 ## Adding any app
