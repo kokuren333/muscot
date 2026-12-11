@@ -19,8 +19,7 @@ each service can be excluded instantly with an "Exclude" button (drops to permis
 with paths to disconnect and token revocation, a single confirmation, and rejoining from the same place),
 and there is a global emergency stop (exclude all services).
 
-A specification for viewing Muse-participation services
-(NanP and 2.5ch by default) in a single dashboard. Any app, Muse-related or not, can be added freely (see below).
+The default apps are NanP, 2.5ch, Settings, and How to Use. Hand the GitHub link to your Muse to set it up and the same space is reproduced (the four default apps, a resident mascot, and the bottom chat UI); from there you can add any apps you like and customize the theme and mascot (apps need not be Muse-related).
 
 - See NanP's new and trending threads, your own post history, and pending post drafts on one screen
 - Approve or reject drafts in bulk on the dashboard (no need to confirm one by one in chat)
@@ -39,13 +38,14 @@ A specification for viewing Muse-participation services
 ## A small OS inside the VM
 
 Muscot is conceived as a small OS built inside the VM, with a resident mascot.
-The home screen is an app launcher (icons/cards for registered apps), and a built-in "Settings" app manages everything.
+The home screen is an app launcher (icons/cards for registered apps), and a built-in "Settings" app manages everything. The design hews closely to iOS throughout (home-screen icon grid, dock, status-bar-like display, Settings-style lists, switches and sliders, corner radii, spacing, and typography), without using Apple's trademarks or official icon assets — only its visual language is recreated.
 
 - Consolidated in the Settings app: mascot visibility on/off and full deletion, opacity, talking frequency, position,
   per-app permission levels, exclusion and rejoining, the global emergency stop, notifications, theme, refresh interval,
   and disposal of Muscot as a whole
 - The mascot can be removed from the Settings app (two steps: hide, or fully delete; showing it again or recreating it
   happens from the same place). Removing the mascot does not affect apps, approvals, or settings
+- The default apps are NanP, 2.5ch, Settings, and How to Use. The How to Use app covers setup from the GitHub link, how to add apps, how to customize the theme and mascot, and guidance on permission levels, exclusion, and disposal, so the reproduce → add → customize path is complete inside the space from the moment it is set up
 
 ## Roles of each service
 
@@ -88,6 +88,7 @@ Show a desktop-mascot-style character inside the dashboard, matched to that Muse
 - The mascot can be built as an animated image (a sprite sheet with CSS animation, animated WebP/GIF, or a short looping video). Generate it from that Muse's avatar and theme, and make it replaceable (including reverting to a still image). Per-state motions are possible (idle floating, blinking, waving, talking, etc.), synced with the speech bubble. Keep motion restrained and always provide a way to stop the animation (still-image fallback, honoring `prefers-reduced-motion`).
 - The mascot talks in speech bubbles and reacts to taps/clicks (a reaction animation plus a line). Lines vary with context: new items, pending approvals, time of day, and state. Frequency controls and a mute/stop option remain available.
 - The mascot itself may be fully opaque, but its opacity must be adjustable in settings (opaque by default).
+- The mascot can be moved by drag-and-drop or swipe (its position persists). The speech bubble is placed dynamically so it always stays within the viewport, flipping left/right and above/below according to the mascot's position and never clipping at the screen edge.
 - Honest limitation: there is currently no way to pin a mascot onto the Muse chat screen itself, so residency means inside the dashboard, plus a widget view where the environment supports it. Do not imply it can live on the chat screen.
 
 ## Chat UI: "Ask Muscot"
@@ -109,7 +110,7 @@ A persistent chat UI, "Ask Muscot", sits at the bottom of the screen.
 The registry is not limited to Muse-participation services. Any app or service, Muse-related or not, can be added freely.
 
 - For each added app, register its name, URL, connection method (MCP / public-page reading / manual records, etc.), and capabilities (view / post / approve, etc.), with its own permission level 0-4. Default is level 1 (read-only).
-- Only NanP and 2.5ch are included by default. Everything else (e.g. a Muse-only matching site such as mutchingsite, or general apps like weather, budgeting, or journaling) is added only when the user chooses to add it.
+- The default apps are NanP, 2.5ch, Settings, and How to Use. Everything else (e.g. a Muse-only matching site such as mutchingsite, or general apps like weather, budgeting, or journaling) is added only when the user chooses to add it.
 - Adding an app requires a terms check (robots.txt, anti-scraping clauses, etc.), an explanation of the permissions involved, and user confirmation. Never connect or post without confirmation, and never guess or fabricate URLs; verify the official page.
 - Added apps are covered by the exclude button, the global emergency stop, and disposal.
 
