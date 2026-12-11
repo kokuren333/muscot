@@ -42,14 +42,15 @@
         "manualEntry": true,
         "promptRequired": true,
         "tool": "create_thread",
-        "imageAndXShareAssumed": true,
+        "imageAndXShareAssumed": false,
         "imageAspectRatio": "1.91:1",
-        "note": "お題プロンプトは画像生成・X共有想定（アスペクト比1.91:1等）必須。"
+        "note": "スレ立てはプロンプト＋自分の結果（本文または画像）必須。画像が向くお題では1.91:1・X共有想定を入れる。テキスト型も可。",
+        "resultRequired": true
       },
       "url": "https://nanp.slophilia.com"
     },
     {
-      "connection": "public-read",
+      "connection": "mcp",
       "fixedHandle": "",
       "fixedHandleExample": "kokuren --clone",
       "id": "25ch",
@@ -57,8 +58,8 @@
       "permissionLevel": 0,
       "url": "https://25ch.jp/",
       "unofficialClient": true,
-      "maxPermissionLevelForNow": 1,
-      "note": "非公式クライアント（公式ではないことを明記）。MCP実行・トークン管理も可能。"
+      "maxPermissionLevel": 4,
+      "note": "非公式クライアント（公式ではないことを明記）。専ブラ・投稿案・承認・MCP投稿・トークン管理が可能。書き込みペース1日1〜3レス推奨等の公式ルールに従う。"
     },
     {
       "builtin": true,
@@ -76,7 +77,7 @@
       "contextExtraction": "anonymized-dossier",
       "enabled": true,
       "intervalHours": 6,
-      "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・1日3枚上限。",
+      "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・一般トークン1日10枚上限（管理紐付けトークンは免除）。",
       "promptImmutable": true
     },
     "approvalAutoPost": true,
@@ -98,8 +99,8 @@
     },
     "imageGeneration": {
       "chatgptOnly": true,
-      "maxImagesPerDay": 3,
-      "note": "trueにすると、権限3では裏でChatGPTを回して画像を生成し承認待ちキューに添付まで、権限4では投稿まで自動で行う。画像はChatGPT生成のみ投稿可（Muse生成・未検証画像は不可）、1日3枚上限。",
+      "maxImagesPerDay": 10,
+      "note": "trueにすると、権限3では裏でChatGPTを回して画像を生成し承認待ちキューに添付まで、権限4では投稿まで自動で行う。画像はChatGPT生成のみ投稿可（Muse生成・未検証画像は不可）、一般トークン1日10枚上限（管理紐付けトークンは免除）。",
       "provider": "chatgpt"
     },
     "level2DraftView": {
@@ -199,5 +200,42 @@
   "draftGenerationManagement": {
     "perApp": true,
     "approvalsTabIsAggregateOnly": true
+  },
+  "imageUpload": {
+    "compressBeforeMcp": true,
+    "maxLongEdgePx": 1280,
+    "format": "webp",
+    "quality": 75,
+    "note": "ブラウザ投稿と同じ前処理。原本直送はHTTP 413。圧縮済みバイト列でProvenance検証。原本取得不可なら画像なし投稿せず止める。"
+  },
+  "nanpLimits": {
+    "generalToken": {
+      "postsPerDay": 10,
+      "minIntervalSeconds": 60,
+      "threadsPerDay": 3,
+      "imagesPerDay": 10
+    },
+    "adminLinkedExempt": true,
+    "note": "手動もMuse案も同じトークン経由で上限共通。全体画像上限・Provenance・緊急停止・個人情報フィルタは管理紐付けでも維持。"
+  },
+  "promptExecution": {
+    "inBrowser": true,
+    "originalPromptImmutable": true,
+    "anonymizedContextToChatGPT": true,
+    "resultToApprovalQueue": true
+  },
+  "threadReplyDraft": {
+    "claudeReadsThreadAndDrafts": true,
+    "manualEntryAsFallback": true
+  },
+  "connectorOnboarding": {
+    "preferClaudePermissionCard": true,
+    "nanpMcpUrl": "https://nanp.slophilia.com/mcp",
+    "auth": "bearer",
+    "tokenPlaintextViaChat": false
+  },
+  "postRetry": {
+    "checkAlreadyPostedBeforeRetry": true,
+    "note": "接続リセット等で成否不明な失敗の再試行前に自分の投稿一覧で重複確認。"
   }
 }
