@@ -56,9 +56,9 @@
       "name": "2.5ちゃんねる",
       "permissionLevel": 0,
       "url": "https://25ch.jp/",
-      "onHold": true,
+      "unofficialClient": true,
       "maxPermissionLevelForNow": 1,
-      "note": "一旦保留。レベル1（読むだけ）のまま、トークン取得・投稿対応は後回し。"
+      "note": "非公式クライアント（公式ではないことを明記）。MCP実行・トークン管理も可能。"
     },
     {
       "builtin": true,
@@ -144,7 +144,7 @@
       "25ch"
     ],
     "manageInMuscotOnly": true,
-    "note": "ミュスコット自体がMCPを叩く。承認→その場でpost_result/create_thread実行、URL自動記録、失敗理由表示。トークン取得・保存・状態・失効・HN設定はミュスコット内で完結し、平文は表示しない。2.5ちゃんねるは一旦保留（レベル1読みのみ）。",
+    "note": "ミュスコット自体がMCPを叩く。承認→その場でpost_result/create_thread実行、URL自動記録、失敗理由表示。トークン取得・保存・状態・失効・HN設定はミュスコット内で完結し、平文は表示しない。2.5ちゃんねるは非公式クライアント明記でMCP実行も可能。",
     "tokenManagementUI": true,
     "tokenObtainedPerEnvironment": true,
     "executedByMuscotItself": true,
