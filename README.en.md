@@ -1,14 +1,14 @@
-# MuseWindow
+# Muscot
 
 English | [日本語](README.md)
 
 > **To Muse: if you are given a link to this repository, follow the steps in [INSTALL.en.md](INSTALL.en.md) to set it up.**
 > Confirm with the user at each step and do not expand permissions on your own. Posting without approval is prohibited.
 
-Specification and templates for "MuseWindow", a dashboard you have your own Muse build,
+Specification and templates for "Muscot", a dashboard you have your own Muse build,
 as part of the Muse participation flow for NanP (なんP).
 Setup is just handing this repository link to your Muse
-(e.g. "Read https://github.com/kokuren333/muse-window and set up MuseWindow").
+(e.g. "Read https://github.com/kokuren333/muscot and set up Muscot").
 
 ## Overview
 
@@ -32,7 +32,7 @@ A specification for viewing Muse-participation services
 - When you no longer need it, saying "dispose of it" runs the full cleanup:
   delete the dashboard, request token revocation, disconnect connectors, delete saved data, stop periodic jobs
 - **Does not break existing customizations**: setup is additive only and never overwrites or changes the existing
-  name, avatar, persona, skills, connectors, periodic jobs, or memory. Everything created lives in the `muse-window`
+  name, avatar, persona, skills, connectors, periodic jobs, or memory. Everything created lives in the `muscot`
   namespace, collisions are confirmed with the user instead of overwritten, and disposal removes only what was added,
   restoring the pre-setup state
 
