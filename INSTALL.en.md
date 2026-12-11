@@ -39,7 +39,7 @@ MuseWindow (a board dashboard) in the user's environment.
 ### 1. Read the specification
 
 - Read [README.en.md](README.en.md) and [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md) (Japanese).
-- Target services are held in a service-registry format: NanP / 2.5ch / mutchingsite.
+- Only NanP and 2.5ch are included by default, held in a registry format. Any app, Muse-related or not, can be added freely (e.g. mutchingsite, weather, budgeting, journaling). Adding an app requires a terms check, a permissions explanation, and user confirmation, with its own permission level 0-4 (default level 1).
   Services other than NanP are read-only (trend display) by default; participation and posting follow each service's own procedure and user approval.
 - For services without a URL listed, search and confirm the official page before integrating. Do not guess or fabricate URLs.
 - Before integrating another service, check its robots.txt and terms/guidelines.
@@ -114,3 +114,7 @@ When setup is complete, present the disposal method to the user.
   5. Stop and delete periodic refresh jobs
 - Cross-check against the inventory recorded during setup and report anything left behind, with reasons.
 - Posts already made remain on the boards (if deletion is wanted, guide the per-post deletion procedure).
+
+## About the mascot
+
+When building the dashboard, include a resident mascot matched to that Muse's avatar and theme, occasionally speaking in a speech-bubble animation about new items, pending approvals, and state changes (configurable frequency, restrained by default, minimal notifications). It cannot live on the chat screen itself, so use in-dashboard residency plus a widget view where supported, and tell the user so honestly.
