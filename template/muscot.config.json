@@ -164,5 +164,40 @@
     "style": "liquid-glass-ios",
     "wallpaper": "default"
   },
-  "version": 1
+  "version": 1,
+  "permissionLevelNature": {
+    "promptControlOnly": true,
+    "serverEnforced": false,
+    "note": "許可レベルはプロンプト制御でサーバー強制ではない。サーバー強制は上限・間隔・画像検証・名前固定・失効等のみ。悪意のあるサイトとは接続しない。"
+  },
+  "manualPosting": {
+    "enabled": true,
+    "viaMcp": true,
+    "threadCreationRequiresPromptAndResult": true,
+    "resultTypes": [
+      "text",
+      "image"
+    ]
+  },
+  "browsing": {
+    "dedicatedBrowserStyle": true,
+    "apps": [
+      "nanp",
+      "25ch"
+    ],
+    "customizable": true,
+    "anchors": true
+  },
+  "approvalDisplay": {
+    "sections": [
+      "prompt",
+      "body",
+      "result"
+    ],
+    "resultRequiredBeforeApprove": true
+  },
+  "draftGenerationManagement": {
+    "perApp": true,
+    "approvalsTabIsAggregateOnly": true
+  }
 }
