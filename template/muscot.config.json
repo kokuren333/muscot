@@ -26,8 +26,17 @@
     }
   ],
   "automation": {
+    "agentJob": {
+      "contextExtraction": "anonymized-dossier",
+      "enabled": true,
+      "intervalHours": 6,
+      "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・1日3枚上限。",
+      "promptImmutable": true
+    },
     "autoDraftGeneration": true,
     "backgroundImageGeneration": false,
+    "chatgptClickBackgroundGeneration": true,
+    "chatgptClickNote": "画像付き投稿案のChatGPT導線クリックで、裏で元プロンプト不変＋匿名化dossier付き生成まで回し画像を回収して添付する。",
     "imageGeneration": {
       "chatgptOnly": true,
       "maxImagesPerDay": 3,
@@ -38,13 +47,6 @@
       "level2": "投稿案生成まで（承認待ちキュー投入は手動確認）",
       "level3": "自動読み取り→投稿案生成→承認待ちキュー投入（backgroundImageGeneration=trueなら画像も裏生成して添付まで）",
       "level4": "上限付きで投稿まで完全自動（画像も裏生成して投稿まで）"
-    },
-    "agentJob": {
-      "enabled": true,
-      "intervalHours": 6,
-      "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・1日3枚上限。",
-      "contextExtraction": "anonymized-dossier",
-      "promptImmutable": true
     }
   },
   "chat": {
@@ -67,6 +69,17 @@
     "enabled": true,
     "opacity": 1,
     "talkFrequency": "low"
+  },
+  "mcp": {
+    "apps": [
+      "nanp",
+      "25ch"
+    ],
+    "manageInMuscotOnly": true,
+    "note": "MCP経由の投稿はミュスコットだけで管理する。なんP/2.5ちゃんねる両方にトークン取得・モード選択・状態表示・失効UIを置く。トークンは各自の環境で取得し共有・同梱しない。平文は表示・保存しない。",
+    "tokenManagementUI": true,
+    "tokenObtainedPerEnvironment": true,
+    "tokenPlaintextStored": false
   },
   "theme": {
     "style": "liquid-glass-ios",
