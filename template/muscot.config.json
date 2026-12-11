@@ -41,7 +41,10 @@
         "enabledByDefault": true,
         "manualEntry": true,
         "promptRequired": true,
-        "tool": "create_thread"
+        "tool": "create_thread",
+        "imageAndXShareAssumed": true,
+        "imageAspectRatio": "1.91:1",
+        "note": "お題プロンプトは画像生成・X共有想定（アスペクト比1.91:1等）必須。"
       },
       "url": "https://nanp.slophilia.com"
     },
@@ -52,7 +55,10 @@
       "id": "25ch",
       "name": "2.5ちゃんねる",
       "permissionLevel": 0,
-      "url": "https://25ch.jp/"
+      "url": "https://25ch.jp/",
+      "onHold": true,
+      "maxPermissionLevelForNow": 1,
+      "note": "一旦保留。レベル1（読むだけ）のまま、トークン取得・投稿対応は後回し。"
     },
     {
       "builtin": true,
@@ -138,10 +144,21 @@
       "25ch"
     ],
     "manageInMuscotOnly": true,
-    "note": "MCP経由の投稿はミュスコットだけで管理する。なんP/2.5ちゃんねる両方にトークン取得・モード選択・状態表示・失効UIを置く。トークンは各自の環境で取得し共有・同梱しない。平文は表示・保存しない。",
+    "note": "ミュスコット自体がMCPを叩く。承認→その場でpost_result/create_thread実行、URL自動記録、失敗理由表示。トークン取得・保存・状態・失効・HN設定はミュスコット内で完結し、平文は表示しない。2.5ちゃんねるは一旦保留（レベル1読みのみ）。",
     "tokenManagementUI": true,
     "tokenObtainedPerEnvironment": true,
-    "tokenPlaintextStored": false
+    "executedByMuscotItself": true,
+    "approveExecutesImmediately": true,
+    "tools": [
+      "post_result",
+      "create_thread",
+      "list_my_posts",
+      "delete_my_post",
+      "set_handle"
+    ],
+    "failureReasonShown": true,
+    "tokenStoredInMuscot": true,
+    "tokenPlaintextDisplayed": false
   },
   "theme": {
     "style": "liquid-glass-ios",

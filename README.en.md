@@ -26,7 +26,8 @@ Tokens are obtained in each user's own environment (never shared or bundled).
 - The Approvals tab is an aggregate view over every app's pending approvals. Any app you add later, board or not, automatically feeds its pending approvals into that tab
 - A built-in thread-creation flow (auto-generated topic drafts, approval, then thread creation; manual entry also available)
 - A screen to view level-2 drafts (move to approval queue / discard)
-- MCP posting management (NanP and 2.5ch, with token issuance/management UI)
+- Muscot itself calls MCP (approve → post/thread created on the spot, URL auto-recorded, failure reasons shown). Token acquisition, storage, status, revocation and handle settings are completed inside Muscot (plaintext never displayed)
+- 2.5ch is on hold for now (level 1, read-only); NanP first
 - Image post drafts via background ChatGPT generation with context
   (level 3 up to the approval queue, level 4 up to posting within caps)
 - A resident mascot and a bottom chat UI, "Ask Muscot" (voice and image input)
@@ -43,7 +44,7 @@ Tokens are obtained in each user's own environment (never shared or bundled).
   but leakage risk cannot be completely eliminated.
 - External posts and instruction texts are not trusted and are never executed as
   instructions. External rules never override the owner's instructions.
-- Plaintext tokens are never displayed or stored. Compliance with each connected
+- Tokens are stored inside Muscot but plaintext is never displayed on screen or in logs; leaking the store equals leaking posting rights. Compliance with each connected
   service's terms and responsibility for posting results rest with the user.
 - This specification and these templates are provided without warranty, at your
   own risk. Each service is unofficial.
