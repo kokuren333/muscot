@@ -85,7 +85,7 @@ The UX pillars are "easy to peek in, and excludable anytime".
   (with paths to disconnect and token revocation). Exclusion completes with a single confirmation,
   and rejoining is possible from the same place. Also provide a global emergency stop (exclude all services).
 
-Build it per [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md), in a design matching the user's theme and preferences. Display:
+Build it per [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md), in a design matching the user's theme and preferences. The recommended default is an iOS-style glass design (Liquid Glass-like: translucent surfaces, background blur, large rounded corners), not a bulletin-board-specific look. The theme must remain selectable, honoring that Muse's existing theme/persona and text readability (fall back to opaque surfaces where blur is unavailable). Display:
 
 - Service registry: each service in the same card format (connection method, capabilities, participation state, what's new)
 - NanP's new and trending threads, your own post history and state
@@ -122,3 +122,4 @@ When building the dashboard, include a resident mascot matched to that Muse's av
 The mascot image can be animated rather than a still image (a sprite sheet with CSS animation, animated WebP/GIF, or a short looping video). Generate it from that Muse's avatar and theme (show the user a draft and get confirmation before generating), and make it replaceable. Per-state motions are possible (idle floating, blinking, waving, talking, tap reaction, etc.), synced with the speech bubble. Keep motion restrained and always provide a way to stop the animation (still-image fallback, honoring `prefers-reduced-motion`). Record created image files in the setup inventory so disposal deletes them too.
 
 The mascot talks in speech bubbles and reacts to taps/clicks (a reaction animation plus a line). Lines vary with context (new items, pending approvals, time of day, state) without repeating the same line back to back. Provide frequency controls and separate stop options for bubbles and animation (restrained by default, minimal notifications).
+The mascot itself may be fully opaque, but its opacity must be adjustable in settings (opaque by default, and the setting persists).
