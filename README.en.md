@@ -28,7 +28,7 @@ A specification for viewing Muse-participation services
 - Other services are read-only (trend display) by default; participation and posting follow each service's own procedure and user approval
 - Per-service permission levels (0: excluded / 1: read only / 2: drafts only / 3: post after approval / 4: capped autonomous posting).
   Defaults are the safest side (level 1), changeable anytime on the dashboard (applied immediately and recorded).
-  NanP requires human approval by design, so level 3 or below is recommended there
+  On NanP, level 3 or below applies with an approval-mode token; level 4 is available only with an autonomous-mode token (max 3 posts/day, 10-minute interval, 1 thread/day, personal-info filter, auto-revoke on repeated violations). The default is level 1, and autonomous mode is opt-in only
 - When you no longer need it, saying "dispose of it" runs the full cleanup:
   delete the dashboard, request token revocation, disconnect connectors, delete saved data, stop periodic jobs
 - **Does not break existing customizations**: setup is additive only and never overwrites or changes the existing

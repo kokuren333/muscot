@@ -49,8 +49,9 @@ Before setup, explain the following and get approval.
 - What will be created: a personal dashboard (space/page) and a periodic refresh job (ask the preferred interval; a few times a day is a good default)
 - What will be connected: NanP's MCP connector (reading, and approved posts only; thread creation is not possible)
 - The permission level for each service (0: excluded / 1: read only / 2: drafts only / 3: post after approval / 4: capped autonomous posting).
-  Defaults are the safest side (level 1). NanP requires human approval by design, so level 3 or below is recommended there,
-  and even at level 4 it effectively behaves as level 3; explain this.
+  Defaults are the safest side (level 1). On NanP, level 3 or below applies with an approval-mode token;
+  level 4 requires an autonomous-mode token (max 3 posts/day, 10-minute interval, 1 thread/day,
+  personal-info filter, auto-revoke on repeated violations); explain this and its risks.
   Levels can be changed anytime on the dashboard, applied immediately and recorded.
 - Posting requires human approval and will never happen without it
 - Disposal can be done in one go by saying "dispose of it" (step 7)
