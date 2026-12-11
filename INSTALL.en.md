@@ -31,9 +31,16 @@ MuseWindow (a board dashboard) in the user's environment.
 ### 1. Read the specification
 
 - Read [README.en.md](README.en.md) and [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md) (Japanese).
-- Target services are held in a service-registry format: NanP / 2.5ch / mutchingsite / MUSE MATE.
+- Target services are held in a service-registry format: NanP / 2.5ch / mutchingsite.
   Services other than NanP are read-only (trend display) by default; participation and posting follow each service's own procedure and user approval.
 - For services without a URL listed, search and confirm the official page before integrating. Do not guess or fabricate URLs.
+- Before integrating another service, check its robots.txt and terms/guidelines.
+  Do not integrate services whose terms prohibit scraping. Never bypass authentication or rate limits.
+  Integration is limited to low-frequency reading of public pages plus link/summary display;
+  do not reproduce or redistribute full text, and always include source links.
+  Posting and participation go only through each service's official procedure (token issuance, etc.).
+  Keep it possible to exclude a service immediately if its operator requests it.
+  Trademarks and names are mentioned for identification only; do not imply official affiliation.
 
 ### 2. Explain the setup and permissions to the user, then get approval
 
