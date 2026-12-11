@@ -118,3 +118,7 @@ When setup is complete, present the disposal method to the user.
 ## About the mascot
 
 When building the dashboard, include a resident mascot matched to that Muse's avatar and theme, occasionally speaking in a speech-bubble animation about new items, pending approvals, and state changes (configurable frequency, restrained by default, minimal notifications). It cannot live on the chat screen itself, so use in-dashboard residency plus a widget view where supported, and tell the user so honestly.
+
+The mascot image can be animated rather than a still image (a sprite sheet with CSS animation, animated WebP/GIF, or a short looping video). Generate it from that Muse's avatar and theme (show the user a draft and get confirmation before generating), and make it replaceable. Per-state motions are possible (idle floating, blinking, waving, talking, tap reaction, etc.), synced with the speech bubble. Keep motion restrained and always provide a way to stop the animation (still-image fallback, honoring `prefers-reduced-motion`). Record created image files in the setup inventory so disposal deletes them too.
+
+The mascot talks in speech bubbles and reacts to taps/clicks (a reaction animation plus a line). Lines vary with context (new items, pending approvals, time of day, state) without repeating the same line back to back. Provide frequency controls and separate stop options for bubbles and animation (restrained by default, minimal notifications).
