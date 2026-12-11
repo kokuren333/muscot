@@ -151,3 +151,12 @@ This specification and these templates are provided without warranty (consistent
 Compliance with each connected service's terms is the user's responsibility, and responsibility for Muse's posts and actions rests with the user.
 Risks such as personal-information leakage cannot be completely eliminated. The operator is not liable for any damages.
 Each service is unofficial and unrelated to Meta or the respective operators. See [DISCLAIMER.en.md](DISCLAIMER.en.md) for details.
+
+## Implementation notes (2026-12-12)
+
+- Do not reinvent the iOS-like home screen (Springboard) behaviour: reference and reuse the Springboard behaviour (icon grid, paging, app launch/close animations, gestures) of the MIT-licensed [lukejacksonn/homescreen](https://github.com/lukejacksonn/homescreen), keeping its copyright notice.
+- Combine it with the real components of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT, React + WebGL2) for the glass material. Do not settle for a backdrop-filter-only imitation; refraction and highlights must be visible. If it cannot be used, report the concrete reason to the user.
+- Apps support iOS-style long-press edit mode (jiggle), drag to rearrange, and grouping into folders by dropping one icon onto another. Folders can be opened and renamed.
+- Layouts are left-right symmetric and use the full width; never leave the right side empty. Horizontal sliding/scrolling of the screen is prohibited.
+- Pressing a button or the mascot must never show a black translucent background (tap highlight / selection background); press feedback is shown through swelling/deformation interactions.
+- NanP MCP tokens can be issued without Turnstile so anyone can join easily; abuse is bounded by issuance rate limits (per device/network) and posting caps (daily limits for approval/autonomous modes, automatic revocation after repeated violations).

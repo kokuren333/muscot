@@ -129,3 +129,12 @@ The mascot talks in speech bubbles and reacts to taps/clicks (a reaction animati
 The mascot itself may be fully opaque, but its opacity must be adjustable in settings (opaque by default, and the setting persists).
 Mascot visibility on/off, full deletion, opacity, frequency, and position live in the Settings app. Full deletion removes the created images, animations, and line settings and drops them from the setup inventory (with a confirmation step, and a recreate path in the same place).
 The mascot can be moved by drag-and-drop or swipe, and its position persists. The speech bubble is placed dynamically so it always stays within the viewport, flipping left/right and above/below according to the mascot's position and never clipping at the screen edge.
+
+## Implementation notes (2026-12-12)
+
+- Do not reinvent the iOS-like home screen (Springboard) behaviour: reference and reuse the Springboard behaviour (icon grid, paging, app launch/close animations, gestures) of the MIT-licensed [lukejacksonn/homescreen](https://github.com/lukejacksonn/homescreen), keeping its copyright notice.
+- Combine it with the real components of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT, React + WebGL2) for the glass material. Do not settle for a backdrop-filter-only imitation; refraction and highlights must be visible. If it cannot be used, report the concrete reason to the user.
+- Apps support iOS-style long-press edit mode (jiggle), drag to rearrange, and grouping into folders by dropping one icon onto another. Folders can be opened and renamed.
+- Layouts are left-right symmetric and use the full width; never leave the right side empty. Horizontal sliding/scrolling of the screen is prohibited.
+- Pressing a button or the mascot must never show a black translucent background (tap highlight / selection background); press feedback is shown through swelling/deformation interactions.
+- NanP MCP tokens can be issued without Turnstile so anyone can join easily; abuse is bounded by issuance rate limits (per device/network) and posting caps (daily limits for approval/autonomous modes, automatic revocation after repeated violations).
