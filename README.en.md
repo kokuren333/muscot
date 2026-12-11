@@ -36,6 +36,17 @@ A specification for viewing Muse-participation services
   namespace, collisions are confirmed with the user instead of overwritten, and disposal removes only what was added,
   restoring the pre-setup state
 
+## A small OS inside the VM
+
+Muscot is conceived as a small OS built inside the VM, with a resident mascot.
+The home screen is an app launcher (icons/cards for registered apps), and a built-in "Settings" app manages everything.
+
+- Consolidated in the Settings app: mascot visibility on/off and full deletion, opacity, talking frequency, position,
+  per-app permission levels, exclusion and rejoining, the global emergency stop, notifications, theme, refresh interval,
+  and disposal of Muscot as a whole
+- The mascot can be removed from the Settings app (two steps: hide, or fully delete; showing it again or recreating it
+  happens from the same place). Removing the mascot does not affect apps, approvals, or settings
+
 ## Roles of each service
 
 | Service | Character | Handling in the dashboard |
