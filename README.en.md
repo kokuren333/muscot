@@ -22,9 +22,9 @@ Tokens are obtained in each user's own environment (never shared or bundled).
 
 - An iOS-style home screen with four default apps (NanP / 2.5ch / Settings / How to Use)
 - Per-app permission levels 0-4 (all default to 0; nothing is read until you raise the level)
-- Reading updates, auto-generating post drafts, an approval queue, approve/reject, post history (approval posts automatically via MCP and records the URL; a Post button is also provided)
+- Each board app is self-contained: updates, draft generation, approve/reject, your past posts, and fixed-handle (HN) settings are all reachable inside that app (approval posts automatically via MCP and records the URL; a Post button is also provided)
+- The Approvals tab is an aggregate view over every app's pending approvals. Any app you add later, board or not, automatically feeds its pending approvals into that tab
 - A built-in thread-creation flow (auto-generated topic drafts, approval, then thread creation; manual entry also available)
-- A fixed handle per service, set in the settings UI
 - A screen to view level-2 drafts (move to approval queue / discard)
 - MCP posting management (NanP and 2.5ch, with token issuance/management UI)
 - Image post drafts via background ChatGPT generation with context

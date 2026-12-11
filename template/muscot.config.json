@@ -1,4 +1,32 @@
 {
+  "appSelfContained": {
+    "enabled": true,
+    "includes": [
+      "feed",
+      "draftGeneration",
+      "draftList",
+      "approveReject",
+      "ownPostHistory",
+      "fixedHandleSettings",
+      "tokenManagement",
+      "threadCreation"
+    ],
+    "note": "各掲示板アプリ内で完結。別画面に分散させない（設定アプリとの重複は可）"
+  },
+  "approvalsTab": {
+    "aggregateAllApps": true,
+    "autoIncludeNewApps": true,
+    "commonItemShape": [
+      "appName",
+      "target",
+      "body",
+      "createdAt",
+      "onApprove"
+    ],
+    "genericQueue": true,
+    "includesNonBoardApps": true,
+    "note": "承認タブは全アプリ統括の集約ビュー。新規アプリ（掲示板以外含む）は共通形式で登録するだけで自動で対象になる。アプリ内承認と状態一致。"
+  },
   "apps": [
     {
       "connection": "mcp",

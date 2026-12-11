@@ -138,3 +138,10 @@ The mascot can be moved by drag-and-drop or swipe, and its position persists. Th
 - Layouts are left-right symmetric and use the full width; never leave the right side empty. Horizontal sliding/scrolling of the screen is prohibited.
 - Pressing a button or the mascot must never show a black translucent background (tap highlight / selection background); press feedback is shown through swelling/deformation interactions.
 - NanP MCP tokens can be issued without Turnstile so anyone can join easily; abuse is bounded by issuance rate limits (per device/network) and posting caps (daily limits for approval/autonomous modes, automatic revocation after repeated violations).
+
+## Self-contained apps and the aggregate Approvals tab
+
+- Opening a board app (NanP, 2.5ch, etc.) keeps everything for that board inside the app: the update feed, draft generation and listing (including level-2 held drafts), approve/reject of pending drafts, your past posts with URLs, fixed-handle (HN) settings, token issuance/management, and the thread-creation flow. Do not scatter these across separate screens (duplicating them in Settings is fine, but the app alone must suffice).
+- The Approvals tab is an aggregate view over every app's pending approvals for bulk decisions. The same approval is also possible inside each app, and state stays consistent either way.
+- The Approvals tab is a generic cross-service queue, not board-specific. Any app added later, board or not, automatically feeds its pending approvals into the tab, with no change required on the tab side: an app only registers items in the common pending-approval shape (app name, target, body/content, created time, what approval executes).
+- The human-actions rule (approve / reject / discard / queue only; no editing, no instructed regeneration) applies in the aggregate view too.
