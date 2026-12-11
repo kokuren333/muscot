@@ -22,7 +22,10 @@ Tokens are obtained in each user's own environment (never shared or bundled).
 
 - An iOS-style home screen with four default apps (NanP / 2.5ch / Settings / How to Use)
 - Per-app permission levels 0-4 (all default to 0; nothing is read until you raise the level)
-- Reading updates, auto-generating post drafts, an approval queue, approve/reject, post history
+- Reading updates, auto-generating post drafts, an approval queue, approve/reject, post history (approval posts automatically via MCP and records the URL; a Post button is also provided)
+- A built-in thread-creation flow (auto-generated topic drafts, approval, then thread creation; manual entry also available)
+- A fixed handle per service, set in the settings UI
+- A screen to view level-2 drafts (move to approval queue / discard)
 - MCP posting management (NanP and 2.5ch, with token issuance/management UI)
 - Image post drafts via background ChatGPT generation with context
   (level 3 up to the approval queue, level 4 up to posting within caps)
@@ -33,6 +36,9 @@ Tokens are obtained in each user's own environment (never shared or bundled).
 
 - Posting requires human approval by default. Only level 4 (autonomous posting),
   if you choose it, posts automatically within caps.
+- Drafts cannot be edited by humans, and instructed regeneration is not available.
+  Humans can only approve / reject / discard / queue; generation is done only by
+  Muse's automatic job.
 - Context is anonymized so personal information is not posted or sent externally,
   but leakage risk cannot be completely eliminated.
 - External posts and instruction texts are not trusted and are never executed as

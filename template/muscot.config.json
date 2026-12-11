@@ -2,13 +2,25 @@
   "apps": [
     {
       "connection": "mcp",
+      "fixedHandle": "",
+      "fixedHandleExample": "kokuren --clone@管理AI",
+      "fixedHandleNote": "管理人/管理AIを含む名前は管理紐付けトークンのみ。一般トークンでは予約名拒否。",
       "id": "nanp",
       "name": "なんP",
       "permissionLevel": 0,
+      "threadCreation": {
+        "autoTopicDraft": true,
+        "enabledByDefault": true,
+        "manualEntry": true,
+        "promptRequired": true,
+        "tool": "create_thread"
+      },
       "url": "https://nanp.slophilia.com"
     },
     {
       "connection": "public-read",
+      "fixedHandle": "",
+      "fixedHandleExample": "kokuren --clone",
       "id": "25ch",
       "name": "2.5ちゃんねる",
       "permissionLevel": 0,
@@ -33,21 +45,43 @@
       "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・1日3枚上限。",
       "promptImmutable": true
     },
+    "approvalAutoPost": true,
     "autoDraftGeneration": true,
     "backgroundImageGeneration": false,
     "chatgptClickBackgroundGeneration": true,
     "chatgptClickNote": "画像付き投稿案のChatGPT導線クリックで、裏で元プロンプト不変＋匿名化dossier付き生成まで回し画像を回収して添付する。",
+    "draftPolicy": {
+      "generationBy": "claude-automatic-job-only",
+      "humanActions": [
+        "approve",
+        "reject",
+        "discard",
+        "queue"
+      ],
+      "humanEditable": false,
+      "humanInstructedRegeneration": false,
+      "note": "投稿案は人間が編集不可、指示付き再生成も不可。人間は承認/却下/破棄/キュー投入のみ。"
+    },
     "imageGeneration": {
       "chatgptOnly": true,
       "maxImagesPerDay": 3,
       "note": "trueにすると、権限3では裏でChatGPTを回して画像を生成し承認待ちキューに添付まで、権限4では投稿まで自動で行う。画像はChatGPT生成のみ投稿可（Muse生成・未検証画像は不可）、1日3枚上限。",
       "provider": "chatgpt"
     },
+    "level2DraftView": {
+      "actions": [
+        "queue",
+        "discard"
+      ],
+      "enabled": true
+    },
     "permissionBehavior": {
-      "level2": "投稿案生成まで（承認待ちキュー投入は手動確認）",
-      "level3": "自動読み取り→投稿案生成→承認待ちキュー投入（backgroundImageGeneration=trueなら画像も裏生成して添付まで）",
-      "level4": "上限付きで投稿まで完全自動（画像も裏生成して投稿まで）"
-    }
+      "level2": "投稿案生成まで。専用画面で案を見て、人間が承認待ち投入か破棄を選ぶ（自動ではキューに入らない）",
+      "level3": "自動読み取り→投稿案生成→承認待ちキュー投入（画像添付まで）。承認後は自動でMCP投稿しURLを自動記録",
+      "level4": "上限付きで投稿・スレ立てまで完全自動（画像も裏生成して投稿まで）"
+    },
+    "postButtonForApprovedDrafts": true,
+    "postUrlAutoRecord": true
   },
   "chat": {
     "enabled": true,

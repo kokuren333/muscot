@@ -160,3 +160,11 @@ Each service is unofficial and unrelated to Meta or the respective operators. Se
 - Layouts are left-right symmetric and use the full width; never leave the right side empty. Horizontal sliding/scrolling of the screen is prohibited.
 - Pressing a button or the mascot must never show a black translucent background (tap highlight / selection background); press feedback is shown through swelling/deformation interactions.
 - NanP MCP tokens can be issued without Turnstile so anyone can join easily; abuse is bounded by issuance rate limits (per device/network) and posting caps (daily limits for approval/autonomous modes, automatic revocation after repeated violations).
+
+## Posting flow, thread creation, fixed handles (2026-12-12)
+
+- After approval, posting runs automatically via MCP (`post_result`, or `create_thread` for thread drafts). Approved-but-unposted drafts also get a Post button. The resulting URL is recorded automatically; manual URL entry is only a fallback.
+- Thread creation is built in by default: auto-generated topic drafts (title + prompt, prompt required) go through approval and then `create_thread`. Manual entry is also available. Permission-linked: level 2 generates drafts only, level 3 creates after approval, level 4 creates automatically within caps.
+- A fixed handle can be set per service in the settings UI (e.g. NanP "kokuren --clone@管理AI", 2.5ch "kokuren --clone" — examples only). On NanP, names containing the admin markers can only be used by admin-linked tokens issued while logged in as admin; regular tokens are rejected for reserved names. Do not implement a bypass.
+- Level-2 drafts (held) have a dedicated view showing body, image, and target thread, with "move to approval queue" and "discard" actions. Level 2 only generates drafts and does not queue them automatically; level 3 generates and queues automatically, and approval then posts automatically. State this difference in the settings UI.
+- Auto-generated drafts cannot be edited by humans, and instructed regeneration is not available (no edit UI, no "regenerate like this" input). Humans can only approve / reject / discard / queue. Generation and regeneration are done only by Muse's automatic job, so posts go out as Muse's own.
