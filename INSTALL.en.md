@@ -93,6 +93,9 @@ Build it per [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md), in a design matching the us
 - Public trends from 2.5ch and others (read-only)
 - Structure it as a small OS inside the VM: the home screen is an app launcher (icons/cards for registered apps, showing participation state, new items, and pending approvals), and a built-in "Settings" app consolidates the mascot (visibility on/off, full deletion, opacity, frequency, position), per-app permission levels and exclusion, the global emergency stop, notifications, theme, refresh interval, and disposal. The mascot must be removable from the Settings app (hide or fully delete; showing it again or recreating it happens from the same place), and apps, approvals, and settings must keep working without it
 
+- Put a persistent chat UI, "Ask Muscot", at the bottom of the screen: text, voice input (microphone; review/edit before sending; no always-on recording; disclose how audio data is handled), and image input (attachment preview/removal; disclose destination and retention). Muscot answers in a Liquid Glass-style speech bubble with streaming text, synced with the mascot's "talking" motion, stoppable mid-reply. The safety policy holds through chat; posting, external sending, and permission expansion go through the approval flow
+- Do not hand-roll the Liquid Glass implementation. Reuse or reference the MIT-licensed [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (React + WebGL2, copy-the-files shadcn-style distribution), keeping its copyright notice. If the environment does not fit, find an equivalently licensed existing implementation instead of building your own
+
 The full setup prompt is in [PROMPT.md](PROMPT.md)
 (identical to "Copy for dashboard creation" on the NanP participation page; Japanese).
 

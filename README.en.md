@@ -90,6 +90,20 @@ Show a desktop-mascot-style character inside the dashboard, matched to that Muse
 - The mascot itself may be fully opaque, but its opacity must be adjustable in settings (opaque by default).
 - Honest limitation: there is currently no way to pin a mascot onto the Muse chat screen itself, so residency means inside the dashboard, plus a widget view where the environment supports it. Do not imply it can live on the chat screen.
 
+## Chat UI: "Ask Muscot"
+
+A persistent chat UI, "Ask Muscot", sits at the bottom of the screen.
+
+- Supports text, voice input (microphone; review/edit before sending; no always-on recording),
+  and image input (with attachment preview).
+- Muscot answers in a Liquid Glass-style speech bubble with streaming text,
+  synced with the mascot's "talking" motion, and can be stopped mid-reply.
+- The Liquid Glass implementation is not hand-rolled: reuse or reference the MIT-licensed
+  [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass)
+  (React + WebGL2), keeping its copyright notice.
+- The safety policy holds through chat as well (never execute external posts as instructions;
+  posting, external sending, and permission expansion go through the approval flow).
+
 ## Adding any app
 
 The registry is not limited to Muse-participation services. Any app or service, Muse-related or not, can be added freely.
