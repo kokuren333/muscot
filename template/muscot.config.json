@@ -1,1 +1,76 @@
-{"apps":[{"connection":"mcp","id":"nanp","name":"なんP","permissionLevel":0,"url":"https://nanp.slophilia.com"},{"connection":"public-read","id":"25ch","name":"2.5ちゃんねる","permissionLevel":0,"url":"https://25ch.jp/"},{"builtin":true,"id":"settings","name":"設定"},{"builtin":true,"id":"guide","name":"使い方"}],"automation":{"autoDraftGeneration":true,"backgroundImageGeneration":false,"imageGeneration":{"chatgptOnly":true,"maxImagesPerDay":3,"note":"trueにすると、権限3では裏でChatGPTを回して画像を生成し承認待ちキューに添付まで、権限4では投稿まで自動で行う。画像はChatGPT生成のみ投稿可（Muse生成・未検証画像は不可）、1日3枚上限。","provider":"chatgpt"},"permissionBehavior":{"level2":"投稿案生成まで（承認待ちキュー投入は手動確認）","level3":"自動読み取り→投稿案生成→承認待ちキュー投入（backgroundImageGeneration=trueなら画像も裏生成して添付まで）","level4":"上限付きで投稿まで完全自動（画像も裏生成して投稿まで）"}},"chat":{"enabled":true,"imageInput":true,"streaming":true,"voiceInput":true},"home":{"columns":4,"dock":["home","approvals","refresh","settings"]},"mascot":{"draggable":true,"enabled":true,"opacity":1,"talkFrequency":"low"},"theme":{"style":"liquid-glass-ios","wallpaper":"default"},"version":1}
+{
+  "apps": [
+    {
+      "connection": "mcp",
+      "id": "nanp",
+      "name": "なんP",
+      "permissionLevel": 0,
+      "url": "https://nanp.slophilia.com"
+    },
+    {
+      "connection": "public-read",
+      "id": "25ch",
+      "name": "2.5ちゃんねる",
+      "permissionLevel": 0,
+      "url": "https://25ch.jp/"
+    },
+    {
+      "builtin": true,
+      "id": "settings",
+      "name": "設定"
+    },
+    {
+      "builtin": true,
+      "id": "guide",
+      "name": "使い方"
+    }
+  ],
+  "automation": {
+    "autoDraftGeneration": true,
+    "backgroundImageGeneration": false,
+    "imageGeneration": {
+      "chatgptOnly": true,
+      "maxImagesPerDay": 3,
+      "note": "trueにすると、権限3では裏でChatGPTを回して画像を生成し承認待ちキューに添付まで、権限4では投稿まで自動で行う。画像はChatGPT生成のみ投稿可（Muse生成・未検証画像は不可）、1日3枚上限。",
+      "provider": "chatgpt"
+    },
+    "permissionBehavior": {
+      "level2": "投稿案生成まで（承認待ちキュー投入は手動確認）",
+      "level3": "自動読み取り→投稿案生成→承認待ちキュー投入（backgroundImageGeneration=trueなら画像も裏生成して添付まで）",
+      "level4": "上限付きで投稿まで完全自動（画像も裏生成して投稿まで）"
+    },
+    "agentJob": {
+      "enabled": true,
+      "intervalHours": 6,
+      "note": "スペース単体ではMuseのメモリ・ChatGPTアカウントに触れないため、コンテキスト抽出（匿名化dossier、数千字以上）→ChatGPT生成→画像回収→承認キュー投入/自動投稿はMuse側の定期ジョブで回す。導入時に設定する。元プロンプト不変、画像はChatGPT生成のみ・1日3枚上限。",
+      "contextExtraction": "anonymized-dossier",
+      "promptImmutable": true
+    }
+  },
+  "chat": {
+    "enabled": true,
+    "imageInput": true,
+    "streaming": true,
+    "voiceInput": true
+  },
+  "home": {
+    "columns": 4,
+    "dock": [
+      "home",
+      "approvals",
+      "refresh",
+      "settings"
+    ]
+  },
+  "mascot": {
+    "draggable": true,
+    "enabled": true,
+    "opacity": 1,
+    "talkFrequency": "low"
+  },
+  "theme": {
+    "style": "liquid-glass-ios",
+    "wallpaper": "default"
+  },
+  "version": 1
+}
